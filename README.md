@@ -127,7 +127,7 @@ npm run dev
 
 The backend server will run at:
 
-`http://localhost:5000`
+`import.meta.env.VITE_API_URL`
 
 ### 7. Start the Frontend
 

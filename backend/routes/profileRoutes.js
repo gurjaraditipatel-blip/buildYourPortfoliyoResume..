@@ -47,7 +47,7 @@ router.put("/", authMiddleware, async (req, res) => {
         $setOnInsert: { userId: req.userId },
       },
       {
-        new: true,
+        returnDocument: "after",
         upsert: true,
         runValidators: true,
       },

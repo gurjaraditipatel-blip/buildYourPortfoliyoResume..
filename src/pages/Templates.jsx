@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+const API_URL = import.meta.env.VITE_API_URL;
 const templates = [
   {
     id: "minimal",
@@ -31,7 +31,7 @@ function Templates() {
     const loadTemplate = async () => {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/profile", {
+      const response = await fetch(`${API_URL}/api/profile`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -48,7 +48,7 @@ function Templates() {
   const saveTemplate = async () => {
     const token = localStorage.getItem("token");
 
-    const response = await fetch("http://localhost:5000/api/profile", {
+    const response = await fetch(`${API_URL}/api/profile`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
